@@ -21,15 +21,6 @@ rm -f "$CLAUDE_DIR/settings.json"
 ln -s "$DOTFILES_DIR/claude/settings.json" "$CLAUDE_DIR/settings.json"
 echo "  Linked settings.json"
 
-# Backup and symlink skills directory
-if [[ -d "$CLAUDE_DIR/skills" && ! -L "$CLAUDE_DIR/skills" ]]; then
-    echo "Backing up existing skills/"
-    mv "$CLAUDE_DIR/skills" "$CLAUDE_DIR/skills.backup"
-fi
-rm -f "$CLAUDE_DIR/skills"
-ln -s "$DOTFILES_DIR/claude/skills" "$CLAUDE_DIR/skills"
-echo "  Linked skills/"
-
 # Backup and symlink commands directory
 if [[ -d "$CLAUDE_DIR/commands" && ! -L "$CLAUDE_DIR/commands" ]]; then
     echo "Backing up existing commands/"

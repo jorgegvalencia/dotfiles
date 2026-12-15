@@ -59,7 +59,12 @@ echo ""
 echo "Setting up VSCode..."
 "$DOTFILES_DIR/scripts/vscode.sh"
 
-# 7. Setup Claude Code
+# 7. Link agent skills (provider-agnostic)
+echo ""
+echo "Linking agent skills..."
+"$DOTFILES_DIR/scripts/agents.sh"
+
+# 7b. Setup Claude Code
 # echo ""
 # echo "Setting up Claude Code..."
 # "$DOTFILES_DIR/scripts/claude.sh"

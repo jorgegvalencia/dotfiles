@@ -1,10 +1,11 @@
-.PHONY: install link brew gemini vscode macos update help
+.PHONY: install link brew agents gemini vscode macos update help
 
 help:
 	@echo "Available commands:"
 	@echo "  make install  - Install everything"
 	@echo "  make link     - Create symlinks only"
 	@echo "  make brew     - Install Homebrew packages only"
+	@echo "  make agents   - Link agent skills for all providers"
 	@echo "  make gemini   - Setup Gemini-CLI only"
 	@echo "  make vscode   - Setup VSCode only"
 	@echo "  make macos    - Configure macOS system preferences"
@@ -18,6 +19,9 @@ link:
 
 brew:
 	./scripts/brew.sh
+
+agents:
+	./scripts/agents.sh
 
 gemini:
 	./scripts/gemini.sh

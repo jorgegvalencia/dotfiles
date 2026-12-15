@@ -11,6 +11,7 @@ Personal configuration repository for macOS that automates the installation and 
 - **scripts/**: Helper scripts for different configurations
 - **vscode/**: VSCode configurations (general and profiles)
 - **home/**: Dotfiles for the home folder (`~/.zshrc`, etc.)
+- **agents/**: Provider-agnostic agent skills (shared by Claude Code, Gemini CLI, Codex, etc.)
 - **docs/**: Style guides (TypeScript, Vue)
 
 ## 🚀 Installation
@@ -43,6 +44,7 @@ make help              # View all available commands
 make install          # Install everything
 make brew             # Install Homebrew packages only
 make link             # Create symlinks only
+make agents           # Link agent skills for all providers
 make vscode           # Setup VSCode only
 make macos            # Configure macOS system preferences
 make update           # Export current configurations to repo
@@ -124,6 +126,22 @@ Example:
 ```
 home/.zshrc → ~/.zshrc
 ```
+
+### agents.sh
+
+```bash
+./scripts/agents.sh
+```
+
+Links every skill in `agents/skills/<name>/` (open Agent Skills format, `SKILL.md`) into each provider's skills folder:
+
+```
+~/.agents/skills/<name>  → dotfiles/agents/skills/<name>   (shared: Codex, OpenCode, ...)
+~/.claude/skills/<name>  → dotfiles/agents/skills/<name>   (Claude Code)
+~/.gemini/skills/<name>  → dotfiles/agents/skills/<name>   (Gemini CLI)
+```
+
+Skills are linked one by one, so skills installed by other tools in those folders are preserved. Third-party skills are not stored in this repo: list them in `agents/third-party-skills.txt` (`<repo> <skill> ...` per line) and `agents.sh` installs them with `npx skills add` into `~/.agents/skills` (requires Node; Orca skills are excluded on purpose). To support another provider, add its skills folder to `SKILL_TARGETS` in the script. Provider-specific files (settings, slash commands) stay in `gemini/`, `claude/`, etc.
 
 ### vscode.sh
 
@@ -251,6 +269,7 @@ dotfiles/
 │   ├── link.sh            # Create dotfiles symlinks
 │   ├── vscode.sh          # Setup VSCode
 │   ├── macos.sh           # Configure macOS preferences
+│   ├── agents.sh          # Link agent skills to all providers
 │   └── claude.sh          # (Optional) Configure Claude Code
 ├── vscode/
 │   ├── settings.json      # General VSCode configuration
@@ -267,7 +286,9 @@ dotfiles/
 ├── docs/
 │   ├── TYPESCRIPT_STYLE_GUIDE.md
 │   └── VUE_STYLE_GUIDE.md
-└── gemini/                # (Excluded from this documentation)
+├── agents/
+│   └── skills/            # Provider-agnostic skills (one folder per skill)
+└── gemini/                # Gemini-specific settings and commands
 ```
 
 ## 🛠️ Requirements
