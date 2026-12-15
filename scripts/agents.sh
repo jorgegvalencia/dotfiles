@@ -53,4 +53,23 @@ for target_dir in "${SKILL_TARGETS[@]}"; do
     done
 done
 
+# Third-party skills (listed in agents/third-party-skills.txt), installed with
+# the skills CLI into ~/.agents/skills and linked into the agents below.
+# Orca skills are intentionally not listed: Orca manages them itself.
+THIRD_PARTY_LIST="$DOTFILES_DIR/agents/third-party-skills.txt"
+SKILLS_AGENTS=(claude-code gemini-cli)
+
+if [[ -f "$THIRD_PARTY_LIST" ]]; then
+    if ! command -v npx &> /dev/null; then
+        echo "npx not found: skipping third-party skills (install Node, then run 'make agents')"
+    else
+        echo "Installing third-party skills..."
+        while read -r repo skills; do
+            [[ -z "$repo" || "$repo" == \#* ]] && continue
+            # shellcheck disable=SC2086
+            npx --yes skills add "$repo" -g -y -a "${SKILLS_AGENTS[@]}" -s $skills
+        done < "$THIRD_PARTY_LIST"
+    fi
+fi
+
 echo "Agent skills linked!"
