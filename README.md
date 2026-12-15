@@ -141,7 +141,7 @@ Links every skill in `agents/skills/<name>/` (open Agent Skills format, `SKILL.m
 ~/.gemini/skills/<name>  → dotfiles/agents/skills/<name>   (Gemini CLI)
 ```
 
-Skills are linked one by one, so skills installed by other tools in those folders are preserved. To support another provider, add its skills folder to `SKILL_TARGETS` in the script. Provider-specific files (settings, slash commands) stay in `gemini/`, `claude/`, etc.
+Skills are linked one by one, so skills installed by other tools in those folders are preserved. Third-party skills are not stored in this repo: install them with `npx skills add <repo> -g` (they live in `~/.agents/skills`). To support another provider, add its skills folder to `SKILL_TARGETS` in the script. Provider-specific files (settings, slash commands) stay in `gemini/`, `claude/`, etc.
 
 ### vscode.sh
 

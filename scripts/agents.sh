@@ -29,6 +29,14 @@ for target_dir in "${SKILL_TARGETS[@]}"; do
     fi
     mkdir -p "$target_dir"
 
+    # Drop dangling links to skills removed from the repo.
+    for link in "$target_dir"/*; do
+        if [[ -L "$link" && ! -e "$link" && "$(readlink "$link")" == "$SKILLS_SRC"/* ]]; then
+            echo "     removed stale $(basename "$link")"
+            rm "$link"
+        fi
+    done
+
     for skill in "$SKILLS_SRC"/*/; do
         name=$(basename "$skill")
         link="$target_dir/$name"
