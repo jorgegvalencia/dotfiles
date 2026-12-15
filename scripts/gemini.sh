@@ -28,15 +28,6 @@ rm -f "$GEMINI_DIR/bin"
 ln -s "$DOTFILES_DIR/gemini/bin" "$GEMINI_DIR/bin"
 echo "  Linked bin/"
 
-# Backup and symlink bin directory
-if [[ -d "$GEMINI_DIR/skills" && ! -L "$GEMINI_DIR/skills" ]]; then
-    echo "Backing up existing skills/"
-    mv "$GEMINI_DIR/skills" "$GEMINI_DIR/skills.backup"
-fi
-rm -f "$GEMINI_DIR/skills"
-ln -s "$DOTFILES_DIR/gemini/skills" "$GEMINI_DIR/skills"
-echo "  Linked skills/"
-
 # Backup and symlink commands directory
 if [[ -d "$GEMINI_DIR/commands" && ! -L "$GEMINI_DIR/commands" ]]; then
     echo "Backing up existing commands/"
