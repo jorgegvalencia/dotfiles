@@ -1,3 +1,4 @@
 # Third-party skills installed by scripts/agents.sh via `npx skills add`.
 # Format: <repo> <skill> [<skill> ...]   (one repo per line)
 anthropics/skills frontend-design skill-creator
+googlechrome/modern-web-guidance modern-web-guidance
